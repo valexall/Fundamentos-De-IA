@@ -11,3 +11,8 @@ opencv-python
 nltk
 spacy
 scikit-learn
+tensorflow
+pandas
+numpy
+matplotlib
+joblib

@@ -1,3 +1,6 @@
+# Datasets
+data/
+
 # Entornos virtuales
 .env/
 .venv/
