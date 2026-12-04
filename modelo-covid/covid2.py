@@ -275,22 +275,12 @@ base_model = keras.applications.MobileNetV2(
 )
 base_model.trainable = False
 
-data_augmentation = keras.Sequential(
-    [
-        keras.layers.RandomRotation(0.03),
-        keras.layers.RandomZoom(0.05),
-        keras.layers.RandomTranslation(0.03, 0.03),
-    ],
-    name="aumento_datos"
-)
-
 entradas = keras.Input(
     shape=(IMG_SIZE, IMG_SIZE, 3),
     name="radiografia"
 )
 
-x = data_augmentation(entradas)
-x = keras.applications.mobilenet_v2.preprocess_input(x)
+x = keras.applications.mobilenet_v2.preprocess_input(entradas)
 x = base_model(x, training=False)
 x = keras.layers.GlobalAveragePooling2D()(x)
 x = keras.layers.Dropout(0.3)(x)
